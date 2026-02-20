@@ -13,7 +13,7 @@ import { cn } from '@/lib/utils'
 
 export default function OrgDashboard() {
   const router = useRouter()
-  const supabase = createClient()
+  const supabase =  createClient()
   const [org, setOrg] = useState<Organization | null>(null)
   const [listings, setListings] = useState<Opportunity[]>([])
   const [eois, setEois] = useState<Record<string, ExpressionOfInterest[]>>({})

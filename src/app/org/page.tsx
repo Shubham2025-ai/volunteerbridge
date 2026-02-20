@@ -6,7 +6,7 @@ import Footer from '@/components/layout/Footer'
 import { CATEGORY_LABELS } from '@/types'
 
 export default async function OrgsPage() {
-  const supabase = createClient()
+  const supabase = await createClient()
   const { data: orgs } = await supabase
     .from('organizations')
     .select('*, opportunities(count)')

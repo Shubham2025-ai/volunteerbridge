@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { createAdminClient } from '@/lib/supabase/server'
+import { createClient } from '@/lib/supabase/server'
 import { Resend } from 'resend'
 import { formatCompensation } from '@/lib/utils'
 import type { Opportunity, EmailAlert } from '@/types'
@@ -14,7 +14,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
-  const supabase = createAdminClient()
+  const supabase = await createClient()
 
   // Get all active alerts
   const { data: alerts } = await supabase

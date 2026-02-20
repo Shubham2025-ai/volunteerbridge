@@ -17,7 +17,7 @@ interface SearchResultsProps {
 }
 
 export default async function SearchResults({ searchParams }: SearchResultsProps) {
-  const supabase = createClient()
+  const supabase = await createClient()
   const page = Number(searchParams.page || 1)
   const from = (page - 1) * PAGE_SIZE
   const to = from + PAGE_SIZE - 1

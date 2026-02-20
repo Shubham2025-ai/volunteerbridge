@@ -25,7 +25,18 @@ export default function SignupPage() {
       options: { data: { full_name: fullName } },
     })
     if (err) { setError(err.message) }
-    else { setDone(true) }
+    else {
+  // Create profile manually
+  const { data: { user } } = await supabase.auth.getUser()
+  if (user) {
+    await supabase.from('profiles').upsert({
+      id: user.id,
+      email: user.email,
+      full_name: fullName,
+    })
+  }
+  router.push('/')
+}
     setLoading(false)
   }
 

@@ -41,7 +41,7 @@ const TESTIMONIALS = [
 ]
 
 export default async function HomePage() {
-  const supabase = createClient()
+  const supabase = await createClient()
   const [oppsRes, orgsRes, citiesRes] = await Promise.all([
     supabase.from('opportunities').select('*', { count: 'exact', head: true }).eq('status', 'active'),
     supabase.from('organizations').select('*', { count: 'exact', head: true }).neq('status', 'suspended'),

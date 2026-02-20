@@ -13,7 +13,7 @@ interface Props {
 }
 
 export default async function RelatedOpportunities({ currentId, category, city }: Props) {
-  const supabase = createClient()
+  const supabase = await createClient()
 
   const { data: related } = await supabase
     .from('opportunities')

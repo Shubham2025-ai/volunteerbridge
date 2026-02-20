@@ -9,11 +9,12 @@ import ShareButton from './ShareButton'
 import RelatedOpportunities from './RelatedOpportunities'
 import { formatCompensation, timeAgo } from '@/lib/utils'
 import { CATEGORY_LABELS, COMMITMENT_LABELS, CATEGORY_COLORS } from '@/types'
+import type { WorkCategory, CommitmentType } from '@/types'
 import { cn } from '@/lib/utils'
 
 export default async function OpportunityPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
-  const supabase = createClient()
+  const supabase = await createClient()
 
   const { data: opp } = await supabase
     .from('opportunities')
@@ -41,8 +42,8 @@ export default async function OpportunityPage({ params }: { params: Promise<{ id
           <div className="lg:col-span-2 space-y-6">
             <div className="bg-white rounded-2xl border border-forest-100 p-7">
               <div className="flex flex-wrap gap-2 mb-4">
-                <span className={cn('badge', CATEGORY_COLORS[opp.category])}>
-                  {CATEGORY_LABELS[opp.category]}
+                <span className={cn('badge', CATEGORY_COLORS[opp.category as WorkCategory])}>
+                    {CATEGORY_LABELS[opp.category as WorkCategory]}
                 </span>
                 <span className={cn(
                   'badge',
@@ -79,7 +80,7 @@ export default async function OpportunityPage({ params }: { params: Promise<{ id
                 </div>
                 <div className="flex items-center gap-2 text-forest-600">
                   <Clock className="w-4 h-4 text-forest-400 shrink-0" />
-                  {COMMITMENT_LABELS[opp.commitment]}
+                  {COMMITMENT_LABELS[opp.commitment as CommitmentType]}
                   {opp.commitment_hours_per_week && ` · ${opp.commitment_hours_per_week} hrs/week`}
                 </div>
                 <div className="flex items-center gap-2 text-forest-600">
